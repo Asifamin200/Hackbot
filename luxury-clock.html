@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Clock</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #111;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        .clock {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #222, #000);
+            overflow: hidden;
+        }
+        .ring {
+            position: absolute;
+            border: 8px solid transparent;
+            border-radius: 50%;
+            animation: spin 60s linear infinite;
+        }
+        .digital-clock {
+            position: absolute;
+            bottom: -40px;
+            font-size: 24px;
+            text-align: center;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <div class="ring" style="border-color: #ff0000;"></div>
+        <div class="ring" style="border-color: #00ff00; animation-duration: 120s;"></div>
+        <div class="ring" style="border-color: #0000ff; animation-duration: 180s;"></div>
+        <div class="digital-clock" id="digitalClock"></div>
+    </div>
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const date = now.toUTCString();
+            const hours = String(now.getUTCHours()).padStart(2, '0');
+            const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+            const seconds = String(now.getUTCSeconds()).padStart(2, '0');
+            document.getElementById('digitalClock').innerText = 
+                `${date} - ${hours}:${minutes}:${seconds}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
